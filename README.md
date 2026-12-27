@@ -1,6 +1,12 @@
 # Undangan Digital Annisa & Hisyam — Lanjutan di Claude
 
-File utama: `index.html` (satu file, semua aset gambar sudah ter-inline base64, tinggal buka di browser / deploy ke Netlify, Vercel, GitHub Pages).
+Situs: https://hisyamhwr.github.io/undangan-hisyam-annisa/ (GitHub Pages)
+
+## Struktur
+- `index.html` — seluruh HTML, CSS, dan JS
+- `assets/` — gambar (`foto-*`, `frame-*`, dekorasi per section) dan `musik.mp3`; untuk mengganti foto, timpa file dengan nama dan rasio yang sama
+- `assets/og.jpg` — gambar preview saat link dibagikan (WhatsApp dll.), 1200×630
+- Kalau alamat situs berubah, perbarui URL `og:image` di `index.html`
 
 ## Data final
 - Annisa Fitriani (putri Bpk Deni Firmansyah S.Sos., M.Si. & Ibu Nunung Nurhayati S.Kep.Ners.)
@@ -24,4 +30,5 @@ File utama: `index.html` (satu file, semua aset gambar sudah ter-inline base64, 
 
 ## Catatan
 - RSVP/ucapan masih in-memory (belum tersimpan ke database)
-- Deploy: upload index.html ke GitHub Pages / Netlify / Vercel, atau buka langsung
+- Tombol Instagram masih placeholder
+- Deploy: push ke `main`, GitHub Pages terbit otomatis. Hosting lain: upload `index.html` beserta folder `assets/`
