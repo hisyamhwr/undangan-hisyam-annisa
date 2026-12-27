@@ -1,0 +1,27 @@
+# Undangan Digital Annisa & Hisyam — Lanjutan di Claude
+
+File utama: `index.html` (satu file, semua aset gambar sudah ter-inline base64, tinggal buka di browser / deploy ke Netlify, Vercel, GitHub Pages).
+
+## Data final
+- Annisa Fitriani (putri Bpk Deni Firmansyah S.Sos., M.Si. & Ibu Nunung Nurhayati S.Kep.Ners.)
+- Hisyam Hawari (putra Bpk Suroto S.Pd. & Ibu Lilik Setyani)
+- Rabu, 27 Januari 2027 — Akad 08.00–10.00 WIB, Resepsi 10.30–14.00 WIB
+- Suwandie's Herritage, Jl. Pangeran Soeriaatmadja No.42, Kotakulon, Kec. Sumedang Sel., Kab. Sumedang, Jawa Barat
+- Hashtag: #HIStheANNswer
+- Nama tamu custom lewat parameter URL: `?to=Nama+Tamu` (alias ?kepada= ?nama=, hash #to= juga jalan)
+- Musik: lagu Kacai terpasang, main saat BUKA UNDANGAN ditekan, loop, tombol musik pause/play
+
+## Aturan design (jangan dilanggar)
+- Semua dekorasi adalah aset gambar (oil pastel paint clean neat, detail halus, BUKAN crayon); jangan hardcode dekorasi CSS/SVG baru
+- Palet: mint/hijau light + dusty red dari peony/mawar + krem + sage + emas lembut
+- TIDAK ada background gelap/cokelat, TIDAK ada buah stroberi, TIDAK ada awan di sambungan section (transisi = fade blurry putih/mint)
+- Ornamen rasio asli, tidak stretch/clip; teks di area tenang; 8pt grid
+- Pohon = kanopi daun rimbun dari tepi, bukan pohon berbatang; intensitas tumbuhan bervariasi per section
+- Frame elegan tidak rame bunga; sentuhan Sunda diterima (mega mendung, melati, angklung, pendopo)
+- Animasi tempo elegan (900–1600ms), smooth di HP, hormati prefers-reduced-motion
+- Section yang sudah dihapus jangan ditambah lagi: Salam, Live Streaming, Ngunduh Mantu, Dress Code, Video, Album, Doa, Turut Mengundang, Penutup, stiker RSVP
+- Cover nama pendek "Annisa & Hisyam"; hero nama lengkap
+
+## Catatan
+- RSVP/ucapan masih in-memory (belum tersimpan ke database)
+- Deploy: upload index.html ke GitHub Pages / Netlify / Vercel, atau buka langsung
