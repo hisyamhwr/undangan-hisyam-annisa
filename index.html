@@ -88,8 +88,8 @@ body.ready .wrap{background-image:url(assets/img-2f94249d.webp);background-repea
 .corner-sprig{position:absolute;top:16px;width:88px;height:auto;z-index:0;opacity:.55;pointer-events:none}
 .corner-sprig.l{left:8px;transform:rotate(-8deg)}
 .corner-sprig.r{right:8px;transform:scaleX(-1) rotate(-8deg)}
-body.ready .strip[data-sp="v13"]{background-image:url(assets/strip-v13-5939b46d.webp)}
-body.ready .strip[data-sp="v15"]{background-image:url(assets/strip-v15-7bfbe66f.webp)}
+body.ready .strip[data-sp="v13"]{background-image:url(assets/strip-v13.webp)}
+body.ready .strip[data-sp="v15"]{background-image:url(assets/strip-v15.webp)}
 /* Hero canopy sits 14px further out than the other full strips so
    its fringe tips stay clear of the full-name script in the veil
    (leaves were touching the A swash and the tail of "Hawari"). */
@@ -1678,7 +1678,7 @@ function boostHero(){
   document.querySelectorAll("#hero img").forEach(function(img){
     try{img.fetchPriority="high";}catch(err){}
   });
-  ["assets/strip-v13-5939b46d.webp","assets/strip-v15-7bfbe66f.webp","assets/img-2f94249d.webp"]
+  ["assets/strip-v13.webp","assets/strip-v15.webp","assets/img-2f94249d.webp"]
     .forEach(function(u){var i=new Image();i.src=u;});
 }
 function startPrefetch(){
