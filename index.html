@@ -503,22 +503,6 @@ body.opened .reveal{opacity:0;transform:translateY(20px);transition:opacity 1s e
 body.opened .reveal.in{opacity:1;transform:none}
 body.opened .zoom-in{opacity:0;transform:scale(.965) translateY(10px);transition:opacity 1.2s ease,transform 1.4s var(--ease)}
 body.opened .zoom-in.in{opacity:1;transform:none}
-/* Our Gallery: latar hijau tua larut ke toile di kedua ujung. Cahaya
-   sambungan bawaan section dimatikan karena menutupi foto. */
-section#gallery{padding:152px 24px 152px;text-align:center;
-  background:linear-gradient(180deg,rgba(38,66,52,0) 0,rgba(38,66,52,.07) 24px,rgba(38,66,52,.27) 52px,rgba(38,66,52,.58) 84px,rgba(38,66,52,.87) 114px,#264234 140px,#264234 calc(100% - 136px),rgba(38,66,52,.86) calc(100% - 108px),rgba(38,66,52,.55) calc(100% - 80px),rgba(38,66,52,.22) calc(100% - 52px),rgba(38,66,52,0) calc(100% - 24px))}
-section#gallery::before,section#gallery::after{content:none}
-#gallery .eyebrow{color:#d8c9a3}
-#gallery h2.title{color:#f4efdd}
-.gal-line{width:96px;height:2px;background:#b39b5e;margin:16px auto 32px}
-.gal-hero{border:1px solid #b39b5e;overflow:hidden;background:#1f382c;aspect-ratio:2/3}
-/* contain: foto selalu utuh, termasuk yang mendatar */
-.gal-hero img{display:block;width:100%;height:100%;object-fit:contain}
-.gal-thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:16px}
-.gal-thumb{padding:0;border:1px solid rgba(179,155,94,.45);background:#1f382c;aspect-ratio:3/4;overflow:hidden;cursor:pointer;transition:border-color .5s ease,box-shadow .5s ease}
-.gal-thumb img{display:block;width:100%;height:100%;object-fit:cover}
-.gal-thumb.active{border-color:#e6cf97;box-shadow:0 0 0 2px #e6cf97}
-.gal-thumb:focus-visible{outline:2px solid #f4efdd;outline-offset:2px}
 /* Gerak masuk per bagian (.fx, daftar elemen ada di skrip "gerak
    masuk"). Hanya isi kecil yang bergerak; panel besar tetap diam karena
    menggeser satu veil utuh membuat teks berbayang saat scroll cepat.
@@ -1006,7 +990,7 @@ footer{padding:8px 24px calc(32px + max(env(safe-area-inset-bottom,0px),var(--bo
   html{scroll-behavior:auto}
 }
 </style>
-</head>
+<style>.gal-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}.gal-tile{margin:0;border:1px solid rgba(179,155,94,.8);border-radius:4px;overflow:hidden;background:#fffdf6;padding:16px;box-shadow:0 8px 24px rgba(33,87,58,.10)}.gal-tile img{width:100%;height:100%;aspect-ratio:3/4;object-fit:cover;border-radius:2px;display:block}.gal-tile.wide{grid-column:1/-1}.gal-tile.wide img{aspect-ratio:16/10}</style></head>
 <body class="locked">
 <div class="side left" aria-hidden="true"><picture><source media="(min-width:900px)" srcset="assets/side-left.webp"/><img decoding="async" src="assets/petal-1.webp" width="720" height="1280" alt=""/></picture></div>
 <div class="side right" aria-hidden="true"><picture><source media="(min-width:900px)" srcset="assets/side-right.webp"/><img decoding="async" src="assets/petal-1.webp" width="720" height="1280" alt=""/></picture></div>
@@ -1274,24 +1258,14 @@ footer{padding:8px 24px calc(32px + max(env(safe-area-inset-bottom,0px),var(--bo
   </section>
 
 
-  <section id="gallery">
-    <p class="eyebrow">Galeri Kami</p>
-    <h2 class="title">Our Gallery</h2>
-    <div class="gal-line" aria-hidden="true"></div>
-    <div class="gal-hero"><img id="galHero" loading="lazy" decoding="async" fetchpriority="low" src="assets/our-gallery-1.webp" alt="Foto Annisa dan Hisyam 1"/></div>
-    <div class="gal-thumbs" id="galThumbs">
-      <button type="button" class="gal-thumb active" aria-label="Tampilkan foto 1" aria-pressed="true"><img loading="lazy" decoding="async" fetchpriority="low" src="assets/our-gallery-1.webp" alt=""/></button>
-      <button type="button" class="gal-thumb" aria-label="Tampilkan foto 2" aria-pressed="false"><img loading="lazy" decoding="async" fetchpriority="low" src="assets/our-gallery-2.webp" alt=""/></button>
-      <button type="button" class="gal-thumb" aria-label="Tampilkan foto 3" aria-pressed="false"><img loading="lazy" decoding="async" fetchpriority="low" src="assets/our-gallery-3.webp" alt=""/></button>
-      <button type="button" class="gal-thumb" aria-label="Tampilkan foto 4" aria-pressed="false"><img loading="lazy" decoding="async" fetchpriority="low" src="assets/our-gallery-4.webp" alt=""/></button>
-      <button type="button" class="gal-thumb" aria-label="Tampilkan foto 5" aria-pressed="false"><img loading="lazy" decoding="async" fetchpriority="low" src="assets/our-gallery-5.webp" alt=""/></button>
-      <button type="button" class="gal-thumb" aria-label="Tampilkan foto 6" aria-pressed="false"><img loading="lazy" decoding="async" fetchpriority="low" src="assets/our-gallery-6.webp" alt=""/></button>
-      <button type="button" class="gal-thumb" aria-label="Tampilkan foto 7" aria-pressed="false"><img loading="lazy" decoding="async" fetchpriority="low" src="assets/our-gallery-7.webp" alt=""/></button>
-      <button type="button" class="gal-thumb" aria-label="Tampilkan foto 8" aria-pressed="false"><img loading="lazy" decoding="async" fetchpriority="low" src="assets/our-gallery-8.webp" alt=""/></button>
-      <button type="button" class="gal-thumb" aria-label="Tampilkan foto 9" aria-pressed="false"><img loading="lazy" decoding="async" fetchpriority="low" src="assets/our-gallery-9.webp" alt=""/></button>
-      <button type="button" class="gal-thumb" aria-label="Tampilkan foto 10" aria-pressed="false"><img loading="lazy" decoding="async" fetchpriority="low" src="assets/our-gallery-10.webp" alt=""/></button>
-    </div>
-  </section>
+  <section id="gallery" style="background:linear-gradient(180deg,#f6f3e9 0,#cfe0d2 80px,#7d9a87 160px,#264234 260px);padding:200px 24px 64px">
+<p class="eyebrow" style="color:#d8c9a3;text-align:center">Galeri Kami</p>
+<h2 class="title" style="color:#f4efdd;text-align:center">Our Gallery</h2>
+<div style="width:96px;height:2px;background:#b39b5e;margin:16px auto 32px"></div>
+<img id="galHero" loading="lazy" decoding="async" src="assets/our-gallery-1.webp" alt="Foto Annisa dan Hisyam" style="width:100%;aspect-ratio:2/3;object-fit:cover;object-position:center;border:1px solid #b39b5e;display:block"/>
+<div style="display:grid;grid-template-columns:repeat(9,1fr);gap:8px;margin-top:16px"><img class="gal-thumb" loading="lazy" decoding="async" src="assets/our-gallery-2.webp" alt="Foto Annisa dan Hisyam 1" onclick="document.getElementById('galHero').src=this.src"/><img class="gal-thumb" loading="lazy" decoding="async" src="assets/our-gallery-3.webp" alt="Foto Annisa dan Hisyam 2" onclick="document.getElementById('galHero').src=this.src"/><img class="gal-thumb" loading="lazy" decoding="async" src="assets/our-gallery-4.webp" alt="Foto Annisa dan Hisyam 3" onclick="document.getElementById('galHero').src=this.src"/><img class="gal-thumb" loading="lazy" decoding="async" src="assets/our-gallery-5.webp" alt="Foto Annisa dan Hisyam 4" onclick="document.getElementById('galHero').src=this.src"/><img class="gal-thumb" loading="lazy" decoding="async" src="assets/our-gallery-6.webp" alt="Foto Annisa dan Hisyam 6" onclick="document.getElementById('galHero').src=this.src"/><img class="gal-thumb" loading="lazy" decoding="async" src="assets/our-gallery-7.webp" alt="Foto Annisa dan Hisyam 7" onclick="document.getElementById('galHero').src=this.src"/><img class="gal-thumb" loading="lazy" decoding="async" src="assets/our-gallery-8.webp" alt="Foto Annisa dan Hisyam 8" onclick="document.getElementById('galHero').src=this.src"/><img class="gal-thumb" loading="lazy" decoding="async" src="assets/our-gallery-9.webp" alt="Foto Annisa dan Hisyam 9" onclick="document.getElementById('galHero').src=this.src"/><img class="gal-thumb" loading="lazy" decoding="async" src="assets/our-gallery-10.webp" alt="Foto Annisa dan Hisyam 10" onclick="document.getElementById('galHero').src=this.src"/></div>
+<style>.gal-thumb{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;cursor:pointer;opacity:1}</style>
+</section>
 
   <section id="gift">
     <div class="strip medium r gelap" data-sp="v13" aria-hidden="true"></div>
@@ -1579,7 +1553,7 @@ document.querySelectorAll("#hero,section,.photo-break").forEach(function(el){liv
  [".count .cell,#countdown .cd-date,#saveDate",""],
  [".event-inner>p,.event-inner>.btn",""],[".event-inner>h3","write"],[".event-divider","line"],[".event-qr","focus"],[".event-garland",""],
  [".tl-item.left","left"],[".tl-item.right","right"],
- ["#galHero","focus"],[".gal-line","line"],[".gal-thumb",""],
+ ["#galHero","focus"],
  [".gift-card",""],[".gift-side.l","peekl"],[".gift-side.r","peekr"],
  ["#rsvpForm>div,#rsvpForm>.btn",""]
 ].forEach(function(g){
@@ -1673,25 +1647,6 @@ breakEl.addEventListener("touchend",function(e){
 new IntersectionObserver(function(es){es.forEach(function(e){
   if(e.isIntersecting)startSlides();else stopSlides();
 });},{rootMargin:"10% 0px"}).observe(breakEl);
-/* Our Gallery: foto kecil mengganti foto besar setelah fotonya siap,
-   dengan pudar singkat; ketukan terakhir yang menang. */
-(function(){
-  var hero=document.getElementById("galHero"),thumbs=[].slice.call(document.querySelectorAll(".gal-thumb")),want=0;
-  thumbs.forEach(function(b,i){
-    b.addEventListener("click",function(){
-      if(i===want)return;want=i;
-      thumbs.forEach(function(t,j){t.classList.toggle("active",j===i);t.setAttribute("aria-pressed",j===i);});
-      var src=b.querySelector("img").getAttribute("src"),pre=new Image();
-      function show(){
-        if(want!==i)return;
-        hero.src=src;hero.alt="Foto Annisa dan Hisyam "+(i+1);
-        if(!reduced&&hero.animate)hero.animate([{opacity:0,scale:"1.05"},{opacity:1,scale:"1"}],{duration:900,easing:"cubic-bezier(.22,.61,.21,1)"});
-      }
-      pre.src=src;
-      if(pre.decode)pre.decode().then(show,show);else{pre.onload=pre.onerror=show;}
-    });
-  });
-})();
 /* countdown */
 var target=new Date("2027-01-27T08:00:00+07:00").getTime();
 function pad(v){return String(v).padStart(2,"0");}
