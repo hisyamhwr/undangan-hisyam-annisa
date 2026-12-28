@@ -1628,7 +1628,7 @@ document.querySelectorAll(".copy-btn").forEach(function(b){
 /* rsvp: disimpan ke Google Sheets lewat Apps Script (rsvp/README.md).
    Body dikirim sebagai text/plain agar tidak memicu preflight CORS,
    yang tidak dilayani Apps Script. */
-var RSVP_URL="";
+var RSVP_URL="https://script.google.com/macros/s/AKfycbwXkWiLl3HJo3axomYXon9SH9a-vzknn1DSQ7MJ45p9cOw-cU5TOk3wRchzihC0kWbl/exec";
 var store={
   get:function(k){try{return localStorage.getItem(k);}catch(e){return null;}},
   set:function(k,v){try{localStorage.setItem(k,v);}catch(e){}}

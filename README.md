@@ -29,6 +29,6 @@ Situs: https://hisyamhwr.github.io/undangan-hisyam-annisa/ (GitHub Pages)
 - Cover nama pendek "Annisa & Hisyam"; hero nama lengkap
 
 ## Catatan
-- RSVP/ucapan disimpan ke Google Sheets lewat Apps Script; pemasangan di `rsvp/README.md`. Selama `RSVP_URL` di `index.html` kosong, formulir menolak kiriman
+- RSVP/ucapan disimpan ke Google Sheets lewat Apps Script; pemasangan di `rsvp/README.md`. URL-nya ada di `RSVP_URL` pada `index.html`
 - Tombol Instagram masih placeholder
 - Deploy: push ke `main`, GitHub Pages terbit otomatis. Hosting lain: upload `index.html` beserta folder `assets/`
