@@ -222,15 +222,24 @@ body.ready .strip[data-sp="v15"]{background-image:url(assets/strip-v15.webp)}
 .open-btn::after{content:"";position:absolute;inset:3px;border:1px solid rgba(253,250,242,.55);border-radius:999px;pointer-events:none}
 .open-btn:hover{filter:brightness(1.03)}
 .open-btn:active{transform:scale(.985)}
-/* Short phones: start higher in the panel, drop the two small guest
-   lines, so the button still clears the peony bases */
+/* Layar pendek (iPhone dengan bar Chrome/Safari/WhatsApp sekitar 550-700px):
+   foto dan jarak dirapatkan, tidak ada baris tamu yang disembunyikan */
 @media (max-height:720px){
-  #cover .content{padding-top:20dvh}
-  .cov-photo-frame{width:min(168px,52vw,21dvh)}
-  .names{margin-top:12px}
-  .guest-block{margin-top:12px}
-  .bapak,.di-tempat{display:none}
+  #cover .content{padding-top:25dvh;padding-bottom:16px}
+  #cover .content>.cov-photo{margin-top:12px}
+  .cov-photo-frame{width:min(168px,52vw,20dvh)}
+  .names{margin-top:8px}
+  .guest-block{margin-top:8px}
+  .guest{margin:4px auto 2px}
   .open-btn{margin-top:16px}
+}
+@media (max-height:600px){
+  #cover .content{padding-top:23dvh}
+  #cover .content>.cov-photo{margin-top:8px}
+  .cov-photo-frame{width:17dvh}
+  .names{margin-top:4px}
+  .guest-block{margin-top:4px}
+  .open-btn{margin-top:12px}
 }
 /* HERO — separated ornament layers (sky+mountains, Sunda pendopo, hill+stairs+
    bridge+pond+fountain, hanging willow curtains), each animated
