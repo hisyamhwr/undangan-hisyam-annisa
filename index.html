@@ -1625,13 +1625,29 @@ document.querySelectorAll(".copy-btn").forEach(function(b){
     }else fail();
   });
 });
-/* rsvp wishes */
-var wishes=[
-  {name:"Keluarga Besar",att:"Hadir",text:"Barakallahu lakuma wa baraka ’alaikuma wa jama’a bainakuma fii khair.",likes:12,liked:false,mins:180},
-  {name:"Sahabat",att:"Hadir",text:"Selamat Annisa & Hisyam! Lancar sampai hari H ya.",likes:5,liked:false,mins:45},
-  {name:"Tetangga",att:"Masih Ragu",text:"Insya Allah diusahakan hadir. Semoga lancar persiapannya!",likes:2,liked:false,mins:12}
-];
-function relTime(mins){
+/* rsvp: disimpan ke Google Sheets lewat Apps Script (rsvp/README.md).
+   Body dikirim sebagai text/plain agar tidak memicu preflight CORS,
+   yang tidak dilayani Apps Script. */
+var RSVP_URL="";
+var store={
+  get:function(k){try{return localStorage.getItem(k);}catch(e){return null;}},
+  set:function(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+};
+var deviceId=store.get("rsvpDevice");
+if(!deviceId){deviceId=Date.now().toString(36)+Math.random().toString(36).slice(2);store.set("rsvpDevice",deviceId);}
+function rsvpApi(data){
+  if(!RSVP_URL)return Promise.reject(new Error("RSVP_URL kosong"));
+  var ctl=window.AbortController?new AbortController():null;
+  var timer=setTimeout(function(){if(ctl)ctl.abort();},25000);
+  var opt=data?{method:"POST",body:JSON.stringify(data)}:{};
+  if(ctl)opt.signal=ctl.signal;
+  return fetch(RSVP_URL,opt).then(function(r){return r.json();}).then(function(j){
+    clearTimeout(timer);if(!j.ok)throw new Error("RSVP ditolak");return j;
+  },function(e){clearTimeout(timer);throw e;});
+}
+var wishes=[];
+function relTime(ms){
+  var mins=Math.floor((Date.now()-ms)/6e4);
   if(mins<1)return"baru saja";
   if(mins<60)return mins+" menit lalu";
   if(mins<1440)return Math.floor(mins/60)+" jam lalu";
@@ -1639,22 +1655,27 @@ function relTime(mins){
 }
 function renderWishes(){
   var list=document.getElementById("wishList");list.innerHTML="";
-  wishes.forEach(function(w,idx){
+  wishes.forEach(function(w){
+    var liked=store.get("suka:"+w.id)==="1";
     var d=document.createElement("div");d.className="wish"+(w.isNew?" new":"");w.isNew=false;
     var head=document.createElement("div");head.className="head";
     var who=document.createElement("span");who.className="who";who.textContent=w.name;
     var att=document.createElement("span");att.className="att";att.textContent=w.att;
-    var time=document.createElement("span");time.className="time";time.textContent=relTime(w.mins);
+    var time=document.createElement("span");time.className="time";time.textContent=relTime(w.time);
     head.appendChild(who);head.appendChild(att);head.appendChild(time);
     var p=document.createElement("p");p.textContent=w.text;
     d.appendChild(head);d.appendChild(p);
     var actions=document.createElement("div");actions.className="actions";
     var like=document.createElement("button");like.type="button";
-    like.className=w.liked?"liked":"";
-    like.textContent=(w.liked?"♥ ":"♡ ")+w.likes;
+    like.className=liked?"liked":"";
+    like.textContent=(liked?"♥ ":"♡ ")+w.likes;
     like.setAttribute("aria-label","Sukai ucapan "+w.name);
+    like.setAttribute("aria-pressed",liked);
     like.addEventListener("click",function(){
-      w.liked=!w.liked;w.likes+=w.liked?1:-1;renderWishes();
+      if(w.busy)return;w.busy=true;
+      function set(on){w.likes=Math.max(0,w.likes+(on?1:-1));store.set("suka:"+w.id,on?"1":"0");renderWishes();}
+      set(!liked);
+      rsvpApi({action:"like",id:w.id,liked:!liked}).then(function(){w.busy=false;},function(){w.busy=false;set(liked);});
     });
     var reply=document.createElement("button");reply.type="button";reply.textContent="Balas";
     reply.addEventListener("click",function(){
@@ -1668,16 +1689,34 @@ function renderWishes(){
     list.appendChild(d);
   });
 }
-renderWishes();
+/* Ucapan baru dimuat saat tamu mendekati bagian RSVP. */
+function mergeWish(w){wishes=[w].concat(wishes.filter(function(x){return x.id!==w.id;}));}
+if(RSVP_URL){
+  var wishIo=new IntersectionObserver(function(es){
+    if(!es[0].isIntersecting)return;
+    wishIo.disconnect();
+    rsvpApi().then(function(j){
+      var own=wishes;wishes=j.wishes;own.slice().reverse().forEach(mergeWish);renderWishes();
+    }).catch(function(){});
+  },{rootMargin:"150% 0px"});
+  wishIo.observe(document.getElementById("rsvp"));
+}
 document.getElementById("rsvpForm").addEventListener("submit",function(e){
   e.preventDefault();
   var name=document.getElementById("fName").value.trim();if(!name)return;
-  var att=document.querySelector('input[name="att"]:checked').value;
-  var text=document.getElementById("fWish").value.trim()||"—";
-  wishes.unshift({name:name,att:att,text:text,likes:0,liked:false,mins:0,isNew:true});
-  renderWishes();
-  document.getElementById("fWish").value="";
-  toast("Terima kasih, konfirmasi diterima (demo)");
+  var btn=this.querySelector('button[type="submit"]');if(btn.disabled)return;
+  var wishEl=document.getElementById("fWish"),label=btn.textContent;
+  btn.disabled=true;btn.textContent="MENGIRIM…";
+  rsvpApi({name:name,device:deviceId,text:wishEl.value.trim(),
+    att:document.querySelector('input[name="att"]:checked').value,
+    count:parseInt(document.getElementById("fCount").value,10)
+  }).then(function(j){
+    wishEl.value="";
+    if(j.wish.text){j.wish.isNew=true;mergeWish(j.wish);renderWishes();}
+    toast("Terima kasih, konfirmasi sudah tersimpan");
+  }).catch(function(){
+    toast("Konfirmasi belum terkirim. Periksa koneksi lalu coba lagi.");
+  }).then(function(){btn.disabled=false;btn.textContent=label;});
 });
 /* background music: starts on BUKA UNDANGAN (inside the tap, so
    autoplay policies allow it), loops, floating button pauses/plays.
