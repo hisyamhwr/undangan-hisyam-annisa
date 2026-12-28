@@ -5,6 +5,7 @@ Situs: https://hisyamhwr.github.io/undangan-hisyam-annisa/ (GitHub Pages)
 ## Struktur
 - `index.html` — seluruh HTML, CSS, dan JS
 - `assets/` — gambar (`foto-*`, `frame-*`, dekorasi per section) dan `musik.mp3`; untuk mengganti foto, timpa file dengan nama dan rasio yang sama
+- Foto baru: simpan sebagai file di `assets/`, jangan ditanam base64 di `index.html` karena cover jadi lambat
 - `assets/og.jpg` — gambar preview saat link dibagikan (WhatsApp dll.), 1200×630
 - Kalau alamat situs berubah, perbarui URL `og:image` di `index.html`
 
