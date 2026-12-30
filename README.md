@@ -16,6 +16,7 @@ Situs: https://hisyamhwr.github.io/undangan-hisyam-annisa/ (GitHub Pages)
 - Suwandie's Heritage, Jl. Pangeran Soeriaatmadja No.42, Kotakulon, Kec. Sumedang Sel., Kab. Sumedang, Jawa Barat
 - Hashtag: #HIStheANNswer
 - Nama tamu custom lewat parameter URL: `?to=Nama+Tamu` (alias ?kepada= ?nama=, hash #to= juga jalan)
+- Meta `robots` noindex sengaja dipasang (halaman memuat nomor rekening dan alamat rumah), jangan dihapus
 - Musik: instrumen Sunda (potongan satu putaran penuh, 2:56) terpasang, main saat BUKA UNDANGAN ditekan, loop, tombol musik pause/play
 
 ## Aturan design (jangan dilanggar)
