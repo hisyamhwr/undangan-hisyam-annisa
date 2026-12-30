@@ -4,7 +4,7 @@ Situs: https://hisyamhwr.github.io/undangan-hisyam-annisa/ (GitHub Pages)
 
 ## Struktur
 - `index.html` — seluruh HTML, CSS, dan JS
-- `assets/` — gambar (`foto-*`, `frame-*`, dekorasi per section) dan `musik.mp3`; untuk mengganti foto, timpa file dengan nama dan rasio yang sama
+- `assets/` — gambar (`foto-*`, `frame-*`, dekorasi per section) dan `musik-sunda.mp3`; untuk mengganti foto, timpa file dengan nama dan rasio yang sama
 - Foto baru: simpan sebagai file di `assets/`, jangan ditanam base64 di `index.html` karena cover jadi lambat
 - `assets/og.jpg` — gambar preview saat link dibagikan (WhatsApp dll.), 1200×630
 - Kalau alamat situs berubah, perbarui URL `og:image` di `index.html`
@@ -16,7 +16,7 @@ Situs: https://hisyamhwr.github.io/undangan-hisyam-annisa/ (GitHub Pages)
 - Suwandie's Heritage, Jl. Pangeran Soeriaatmadja No.42, Kotakulon, Kec. Sumedang Sel., Kab. Sumedang, Jawa Barat
 - Hashtag: #HIStheANNswer
 - Nama tamu custom lewat parameter URL: `?to=Nama+Tamu` (alias ?kepada= ?nama=, hash #to= juga jalan)
-- Musik: lagu Kacai terpasang, main saat BUKA UNDANGAN ditekan, loop, tombol musik pause/play
+- Musik: instrumen Sunda (potongan satu putaran penuh, 2:56) terpasang, main saat BUKA UNDANGAN ditekan, loop, tombol musik pause/play
 
 ## Aturan design (jangan dilanggar)
 - Semua dekorasi adalah aset gambar (oil pastel paint clean neat, detail halus, BUKAN crayon); jangan hardcode dekorasi CSS/SVG baru
