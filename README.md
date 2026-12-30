@@ -25,7 +25,7 @@ Situs: https://hisyamhwr.github.io/undangan-hisyam-annisa/ (GitHub Pages)
 - Ornamen rasio asli, tidak stretch/clip; teks di area tenang; 8pt grid
 - Pohon = kanopi daun rimbun dari tepi, bukan pohon berbatang; intensitas tumbuhan bervariasi per section
 - Frame elegan tidak rame bunga; sentuhan Sunda diterima (mega mendung, melati, angklung, pendopo)
-- Animasi tempo elegan (900–1600ms), smooth di HP, hormati prefers-reduced-motion
+- Animasi tempo lembut (gerak masuk 2–3 detik, mulai dan berhenti pelan, jarak geser kecil), smooth di HP, hormati prefers-reduced-motion
 - Section yang sudah dihapus jangan ditambah lagi: Salam, Live Streaming, Ngunduh Mantu, Dress Code, Video, Album, Doa, Turut Mengundang, Penutup, stiker RSVP
 - Cover nama pendek "Annisa & Hisyam"; hero nama lengkap
 
