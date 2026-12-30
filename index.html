@@ -2054,6 +2054,7 @@ function renderWishes(){
     list.appendChild(note);return;
   }
   wishes.forEach(function(w){
+    w.likes=Math.max(0,Number(w.likes)||0);
     var liked=store.get("suka:"+w.id)==="1";
     var d=document.createElement("div");d.className="wish"+(w.isNew?" new":"");w.isNew=false;
     var head=document.createElement("div");head.className="head";

@@ -48,6 +48,10 @@ function simpan_(d) {
   sh.getRange(baris, 1, 1, r.length).setValues([r.map(function (v) {
     return typeof v === "string" && v ? "'" + v : v;
   })]);
+  /* Kolom Jumlah dan Suka harus berformat angka. Bila terbaca sebagai
+     tanggal, angka 0 berubah menjadi 30/12/1899. */
+  sh.getRange(baris, 4).setNumberFormat("0");
+  sh.getRange(baris, 6).setNumberFormat("0");
   return { ok: true, wish: publik_(r) };
 }
 
