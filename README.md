@@ -10,8 +10,8 @@ Situs: https://hisyamhwr.github.io/undangan-hisyam-annisa/ (GitHub Pages)
 - Kalau alamat situs berubah, perbarui URL `og:image` di `index.html`
 
 ## Data final
-- Annisa Fitriani (putri Bpk Deni Firmansah S.Sos., M.Si. & Ibu Nunung Nurhayati S.Kep.Ners.)
-- Hisyam Hawari (putra Bpk Suroto S.Pd. & Ibu Lilik Setyani)
+- Annisa Fitriani (putri Bpk Deni Firmansah, S.Sos., M.Si. & Ibu Nunung Nurhayati, S.Kep., Ners.)
+- Hisyam Hawari (putra Bpk Suroto, S.Pd. & Ibu Lilik Setyani)
 - Rabu, 27 Januari 2027 — Akad 08.00–10.00 WIB, Resepsi 10.30–14.00 WIB
 - Suwandie's Heritage, Jl. Pangeran Soeriaatmadja No.42, Kotakulon, Kec. Sumedang Sel., Kab. Sumedang, Jawa Barat
 - Hashtag: #HIStheANNswer
