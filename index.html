@@ -923,20 +923,31 @@ section#acara::before{background:
    corner, clear of the centred heading. Guest wishes sit in their
    own calm panel under the ticket. */
 #rsvp{padding:64px 16px 24px}
-.ticket{position:relative;z-index:1;display:flex;text-align:left;
-  background:linear-gradient(180deg,#fffdf6,#fdfaf2 40%,#faf3e3);
-  border:1px solid rgba(179,155,94,.5);border-radius:16px;
-  box-shadow:0 16px 40px rgba(33,87,58,.12),0 4px 8px rgba(33,87,58,.06)}
+.ticket{--stub:72px;position:relative;z-index:1;display:flex;text-align:left}
+/* Kertas tiket: takik di kedua ujung garis sobek benar-benar dipotong
+   (mask), jadi latar undangan terlihat lewat lubangnya. Garis emas tepi
+   ikut melengkung, bayangan mengikuti bentuk potongan. */
+.ticket-paper{position:absolute;inset:0;z-index:0;pointer-events:none;
+  filter:drop-shadow(0 2px 3px rgba(33,87,58,.08)) drop-shadow(0 12px 20px rgba(33,87,58,.12))}
+.ticket-paper::before{content:"";position:absolute;inset:0;border:1px solid #d3c596;border-radius:16px;
+  background:
+    radial-gradient(circle at calc(100% - var(--stub)) 0,#d3c596 12.5px,transparent 13px),
+    radial-gradient(circle at calc(100% - var(--stub)) 100%,#d3c596 12.5px,transparent 13px),
+    linear-gradient(180deg,#fffdf6,#fdfaf2 40%,#faf3e3);
+  background-origin:border-box;background-clip:border-box;
+  --lubang:transparent 11.5px,#000 12px;
+  -webkit-mask:radial-gradient(circle at calc(100% - var(--stub)) 0,var(--lubang)) 0 0/100% 51% no-repeat border-box,
+    radial-gradient(circle at calc(100% - var(--stub)) 100%,var(--lubang)) 0 100%/100% 51% no-repeat border-box;
+  mask:radial-gradient(circle at calc(100% - var(--stub)) 0,var(--lubang)) 0 0/100% 51% no-repeat border-box,
+    radial-gradient(circle at calc(100% - var(--stub)) 100%,var(--lubang)) 0 100%/100% 51% no-repeat border-box}
 .ticket-main{position:relative;flex:1;min-width:0;padding:40px 24px 32px;text-align:center}
 .ticket-sprig{position:absolute;top:-8px;left:-8px;width:96px;height:auto;pointer-events:none;opacity:.95}
 .ticket-main h2.title{font-size:clamp(28px,8vw,38px);line-height:40px;margin-bottom:24px}
-.ticket-stub{position:relative;flex:none;width:72px;border-left:2px dashed rgba(179,155,94,.65);
+.ticket-stub{position:relative;flex:none;width:var(--stub);
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:32px 8px}
-/* torn notches where the perforation meets the ticket edge */
-.ticket-stub::before,.ticket-stub::after{content:"";position:absolute;left:-13px;width:24px;height:24px;border-radius:50%;
-  background:var(--mint);border:1px solid rgba(179,155,94,.5);pointer-events:none}
-.ticket-stub::before{top:-13px}
-.ticket-stub::after{bottom:-13px}
+/* perforasi: deretan lubang kecil di antara kedua takik */
+.ticket-stub::before{content:"";position:absolute;left:-2px;top:20px;bottom:20px;width:4px;pointer-events:none;
+  background:radial-gradient(circle at 50% 50%,#c3d2bd 1.4px,rgba(179,155,94,.55) 1.7px,transparent 2px) 0 0/4px 9px round}
 .stub-date{writing-mode:vertical-rl;font-family:var(--serif);font-size:20px;line-height:24px;font-weight:700;
   letter-spacing:.32em;color:var(--ink-soft);white-space:nowrap}
 .stub-pendopo{width:48px;height:auto;pointer-events:none}
@@ -966,7 +977,8 @@ select{appearance:none;-webkit-appearance:none;padding-right:44px;cursor:pointer
    feels squeezed (checked at 360px) */
 @media (max-width:420px){
   .ticket-main{padding:32px 16px 24px}
-  .ticket-stub{width:56px;padding:24px 4px}
+  .ticket{--stub:56px}
+  .ticket-stub{padding:24px 4px}
   .stub-date{font-size:18px}
   .stub-pendopo{width:40px}
   .ticket-sprig{width:80px}
@@ -1598,6 +1610,7 @@ input[type="radio"]:focus-visible+span{outline:2px solid var(--ink-soft);outline
 
   <section id="rsvp">
     <div class="ticket reveal">
+      <span class="ticket-paper" aria-hidden="true"></span>
       <div class="ticket-main">
         <img loading="lazy" decoding="async" class="ticket-sprig" src="assets/melati-tiket-dec56e05.webp" width="650" height="540" fetchpriority="low" alt="" aria-hidden="true"/>
         <p class="eyebrow">RSVP</p>
