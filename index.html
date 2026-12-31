@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="format-detection" content="telephone=no">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-<meta name="color-scheme" content="light"/>
+<meta name="color-scheme" content="only light"/>
 <meta name="robots" content="noindex, nofollow, noarchive, noimageindex"/>
 <link rel="icon" href="data:,"/>
 <title>Undangan Annisa &amp; Hisyam, 27 Januari 2027</title>
@@ -1219,6 +1219,18 @@ footer{padding:8px 24px calc(32px + max(env(safe-area-inset-bottom,0px),var(--bo
 #cover.opening .cov-layer,#cover.opening .content{will-change:transform,opacity}
 #cover.opening .cov-photo-frame>img.cluster,#cover.opening .cov-photo-frame>img.sprig,
 #cover.opening .open-btn::after{animation:none}
+/* Mode gelap paksa (Samsung Internet, WebView Android) membalik warna CSS
+   tetapi tidak membalik gambar, sehingga teks di atas gambar tenggelam.
+   Skrip "kunci warna" memasang .kunci di Android saja: filter SVG menetapkan
+   warna akhir setelah browser membaliknya. Di mode biasa hasilnya sama. */
+.kunci section:not(#countdown):not(#galeri)::before,.kunci section:not(#countdown):not(#galeri)::after{filter:var(--k-kabut)}
+.kunci .cov-loader,.kunci .cov-photo-frame,.kunci .cd-top{background:none}
+.kunci .cov-loader::before,.kunci .cov-photo-frame::after,.kunci .cd-top::before{content:"";position:absolute;inset:0;border-radius:inherit}
+.kunci .cov-loader::before{background:var(--mint2);filter:var(--k-mint)}
+.kunci .cov-loader>*{position:relative}
+.kunci .cov-photo-frame::after{background:#fdfaf2;filter:var(--k-krem)}
+.kunci .cd-top::before{background:linear-gradient(180deg,rgba(251,246,233,0) 0,rgba(251,246,233,.16) 7cqw,rgba(251,246,233,.38) 14cqw,rgba(251,246,233,.62) 21cqw,rgba(251,246,233,.82) 28cqw,rgba(251,246,233,.94) 34cqw,#fbf6e9 40cqw);filter:var(--k-krem)}
+.kunci #countdown h2.title{text-shadow:none}
 /* Gerak masuk per bagian (.fx, daftar elemen ada di skrip "gerak
    masuk"). Hanya isi kecil yang bergerak; panel besar tetap diam karena
    menggeser satu veil utuh membuat teks berbayang saat scroll cepat.
@@ -1272,7 +1284,7 @@ input[type="radio"]:focus-visible+span{outline:2px solid var(--ink-soft);outline
   <div class="cov-loader" aria-hidden="true"><p class="ld-names">Annisa <span class="amp">&amp;</span> Hisyam</p><span class="ld-line"><i></i></span><p class="ld-text">MEMUAT UNDANGAN</p></div>
   <div class="cov-layer cov-plate" data-depth="2" aria-hidden="true"><img decoding="async" fetchpriority="high" src="assets/bg-283793b6.webp" width="960" height="1707" alt=""/></div>
   <div class="content">
-    <p class="wedding-of">THE WEDDING OF</p>
+    <p class="wedding-of"><span>THE WEDDING OF</span></p>
     <div class="cov-photo">
       <div class="cov-photo-frame">
         <div class="cov-photo-clip"><img decoding="async" fetchpriority="high" class="couple" src="assets/foto-cover-31ae9d6d.webp" width="1200" height="1800" alt="Annisa dan Hisyam dalam busana pengantin Sunda ivory dan batik cokelat"/></div>
@@ -1690,6 +1702,27 @@ input[type="radio"]:focus-visible+span{outline:2px solid var(--ink-soft);outline
 </div>
 <div class="toast" id="toast" role="status"></div>
 <script>
+/* Kunci warna: lihat catatan .kunci di CSS. */
+if(/Android/i.test(navigator.userAgent)){(function(){
+  var svg=document.createElementNS("http://www.w3.org/2000/svg","svg"),ada={};
+  svg.setAttribute("width",0);svg.setAttribute("height",0);svg.setAttribute("aria-hidden","true");svg.style.position="absolute";
+  function kunci(rgb){
+    var c=rgb.match(/[\d.]+/g).slice(0,3),id="k"+c.join("-");
+    if(!ada[id]){ada[id]=1;
+      svg.insertAdjacentHTML("beforeend",'<filter id="'+id+'" x="-30%" y="-60%" width="160%" height="220%" color-interpolation-filters="sRGB"><feColorMatrix values="'+
+        c.map(function(v){return "0 0 0 0 "+(v/255).toFixed(4);}).join(" ")+' 0 0 0 1 0"/></filter>');}
+    return "url(#"+id+")";
+  }
+  document.body.appendChild(svg);
+  var akar=document.documentElement;
+  akar.style.setProperty("--k-kabut",kunci("246,250,243"));
+  akar.style.setProperty("--k-mint",kunci("217,231,218"));
+  akar.style.setProperty("--k-krem",kunci("251,246,233"));
+  akar.classList.add("kunci");
+  document.querySelectorAll(".ld-text,.wedding-of>span,.names>span,.guest-block>p,.hero-panel .eyebrow,.hero-names>span,.hero-panel .hashtag,.hero-date,#countdown h2.title,#acara .eyebrow,#acara h2.title,.closing-text>:not(img),footer").forEach(function(el){
+    el.style.filter=kunci(getComputedStyle(el).color);
+  });
+})();}
 var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var isMobile=window.matchMedia("(max-width: 899px)").matches;
 function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},3200);}
