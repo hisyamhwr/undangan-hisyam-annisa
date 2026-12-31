@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="robots" content="noindex,nofollow"/><meta name="color-scheme" content="only light"/><title>Cek warna HP</title>
+<!-- Halaman uji sementara: mencari cara menampilkan gambar yang tidak diredupkan
+     mode gelap Samsung Internet. Hapus setelah selesai. -->
+<style>
+*{box-sizing:border-box}body{margin:0;padding:8px;font:600 15px/20px sans-serif;background:#fff;color:#21573a}
+p{margin:0 0 6px}#g{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.s{font-size:12px;line-height:15px;text-align:center}.k{position:relative;height:76px;overflow:hidden;isolation:isolate}
+.k>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pudar{mix-blend-mode:color-dodge;filter:invert(1)}#info{margin-top:8px;font-size:13px;line-height:18px;word-break:break-word}
+</style></head><body>
+<p>Cek warna HP: tunggu 3 detik, lalu screenshot</p><div id="g"></div><div id="info"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="krem" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 1 0 0 0 0 .992 0 0 0 0 .965 0 0 0 1 0"/></filter></svg>
+<script>
+var A="assets/bg-283793b6.webp",B="assets/bg-2607a7eb.webp",g=document.getElementById("g"),no=0,W=140,H=152;
+function kotak(isi){var s=document.createElement("div");s.className="s";s.innerHTML='<div class="k"></div>'+(++no);g.appendChild(s);
+  [].concat(isi).forEach(function(e){s.firstChild.appendChild(e);});return s.firstChild;}
+function el(t,css,k){var e=document.createElement(t);if(css)e.style.cssText=css;if(k)e.className=k;return e;}
+function gb(src,k){var i=el("img","",k);i.src=src;return i;}
+function muat(u){return new Promise(function(ok,no){var i=new Image();i.onload=function(){ok(i);};i.onerror=no;i.src=u;});}
+function potong(x,i){var s=Math.max(W/i.naturalWidth,H/i.naturalHeight),w=i.naturalWidth*s,h=i.naturalHeight*s;x.drawImage(i,(W-w)/2,(H-h)/2,w,h);}
+function kanvas(i,o){var c=el("canvas");c.width=W;c.height=H;potong(c.getContext("2d",o),i);return c;}
+function gl(i){var c=el("canvas");c.width=W;c.height=H;var x=c.getContext("webgl",{preserveDrawingBuffer:true});if(!x)return c;
+  function sh(t,s){var o=x.createShader(t);x.shaderSource(o,s);x.compileShader(o);return o;}
+  var p=x.createProgram();x.attachShader(p,sh(x.VERTEX_SHADER,"attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x,1.-a.y);gl_Position=vec4(a*2.-1.,0,1);}"));
+  x.attachShader(p,sh(x.FRAGMENT_SHADER,"precision mediump float;varying vec2 v;uniform sampler2D t;void main(){gl_FragColor=texture2D(t,v);}"));x.linkProgram(p);x.useProgram(p);
+  x.bindBuffer(x.ARRAY_BUFFER,x.createBuffer());x.bufferData(x.ARRAY_BUFFER,new Float32Array([0,0,1,0,0,1,1,1]),x.STATIC_DRAW);x.enableVertexAttribArray(0);x.vertexAttribPointer(0,2,x.FLOAT,false,0,0);
+  x.bindTexture(x.TEXTURE_2D,x.createTexture());[["WRAP_S"],["WRAP_T"]].forEach(function(k){x.texParameteri(x.TEXTURE_2D,x["TEXTURE_"+k[0]],x.CLAMP_TO_EDGE);});x.texParameteri(x.TEXTURE_2D,x.TEXTURE_MIN_FILTER,x.LINEAR);
+  x.texImage2D(x.TEXTURE_2D,0,x.RGBA,x.RGBA,x.UNSIGNED_BYTE,kanvas(i));x.drawArrays(x.TRIANGLE_STRIP,0,4);return c;}
+function putih(bintik){var c=el("canvas");c.width=c.height=160;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,160,160);
+  if(bintik)for(var i=0;i<9000;i++){x.fillStyle="rgb("+[0,0,0].map(function(){return 244+Math.random()*11|0;})+")";x.fillRect(Math.random()*160,Math.random()*160,2,2);}
+  return c.toDataURL("image/png");}
+Promise.all([muat(A),muat(B)]).then(function(r){
+  var a=r[0],b=r[1],kecil=kanvas(a),data=kecil.toDataURL("image/png"),p1=putih(0),p2=putih(1),ns="http://www.w3.org/2000/svg";
+  kotak(gb(data));                                                              /* 1 img */
+  kotak(el("div","background:url("+data+") center/cover no-repeat"));           /* 2 latar sekali */
+  kotak(el("div","background:url("+data+") 0 0/35px auto repeat"));             /* 3 latar berulang */
+  kotak(kanvas(a));                                                             /* 4 kanvas */
+  kotak(kanvas(a,{willReadFrequently:true}));                                   /* 5 kanvas perangkat lunak */
+  kotak(gl(a));                                                                 /* 6 webgl */
+  var f=document.querySelector("svg");f.insertAdjacentHTML("beforeend",'<filter id="fi" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feImage href="'+data+'" preserveAspectRatio="none"/></filter>');
+  kotak(el("div","background:#888;filter:url(#fi)"));                           /* 7 feImage */
+  var d=kotak([]);d.innerHTML='<svg viewBox="0 0 140 152" preserveAspectRatio="none" xmlns="'+ns+'"><image href="'+data+'" width="140" height="152"/></svg>'; /* 8 svg image */
+  kotak(gb("data:image/svg+xml,"+encodeURIComponent('<svg xmlns="'+ns+'" width="140" height="152"><image href="'+data+'" width="140" height="152"/></svg>'))); /* 9 svg sebagai img */
+  var c=el("canvas");c.width=W;c.height=H;var k10=kotak(c);                     /* 10 bitmaprenderer */
+  if(window.createImageBitmap)createImageBitmap(kecil).then(function(m){c.getContext("bitmaprenderer").transferFromImageBitmap(m);});
+  kotak(gb(p1));kotak(gb(p2));                                                  /* 11-12 putih polos, putih berbintik */
+  kotak([gb(data),gb(p1,"pudar")]);kotak([gb(data),gb(p2,"pudar")]);            /* 13-14 kalibrasi otomatis */
+  kotak(gb(B));kotak(kanvas(b));                                                /* 15-16 gambar tembus pandang: img, kanvas */
+  kotak(el("div","background:#fffdf6"));kotak(el("div","background:#21573a"));  /* 17-18 warna CSS */
+  kotak(el("div","background:linear-gradient(#e9f2e7,#b39b5e)"));               /* 19 gradien */
+  kotak(el("div","background:#fffdf6;filter:url(#krem)"));                      /* 20 pembanding terkunci */
+  var t=el("div","background-color:canvas;color-scheme:light;display:none");document.body.appendChild(t);
+  function mm(q){return matchMedia(q).matches?"ya":"tidak";}
+  var v=(/SamsungBrowser\/[\d.]+/.exec(navigator.userAgent)||["bukan Samsung Internet"])[0],h=(/Chrome\/\d+/.exec(navigator.userAgent)||[""])[0];
+  document.getElementById("info").textContent="gelap: "+mm("(prefers-color-scheme: dark)")+" | terang: "+mm("(prefers-color-scheme: light)")+" | paksa: "+mm("(forced-colors: active)")+" | kanvas: "+getComputedStyle(t).backgroundColor+" | "+v+" "+h+" | selesai "+no;
+}).catch(function(e){document.getElementById("info").textContent="Gagal: "+e;});
+</script></body></html>
