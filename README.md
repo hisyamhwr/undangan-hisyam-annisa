@@ -17,7 +17,7 @@ Situs: https://hisyamhwr.github.io/undangan-hisyam-annisa/ (GitHub Pages)
 - Hashtag: #HIStheANNswer
 - Nama tamu custom lewat parameter URL: `?to=Nama+Tamu` (alias ?kepada= ?nama=, hash #to= juga jalan)
 - Meta `robots` noindex sengaja dipasang (halaman memuat nomor rekening dan alamat rumah), jangan dihapus
-- Mode gelap paksa (Samsung Internet): teks di atas gambar dikunci warnanya lewat skrip "kunci warna". Teks baru di atas gambar harus ditambahkan ke daftarnya
+- Mode gelap paksa (Samsung Internet): di Android semua warna dikunci oleh skrip "kunci warna" di `index.html` supaya tampilan semua HP sama. Kartu baru yang punya latar harus ditambahkan ke daftar `KARTU`; teks baru terkunci otomatis
 - Musik: instrumen Sunda (potongan satu putaran penuh, 2:56) terpasang, main saat BUKA UNDANGAN ditekan, loop, tombol musik pause/play
 
 ## Aturan design (jangan dilanggar)

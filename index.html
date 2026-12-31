@@ -935,8 +935,8 @@ section#acara::before{background:
     radial-gradient(circle at calc(100% - var(--stub)) 0,#d3c596 12.5px,transparent 13px),
     radial-gradient(circle at calc(100% - var(--stub)) 100%,#d3c596 12.5px,transparent 13px),
     linear-gradient(180deg,#fffdf6,#fdfaf2 40%,#faf3e3);
-  background-origin:border-box;background-clip:border-box;
-  --lubang:transparent 11.5px,#000 12px;
+  background-origin:border-box;background-clip:border-box}
+.ticket-paper::before,.ticket-paper>.lapis{--lubang:transparent 11.5px,#000 12px;
   -webkit-mask:radial-gradient(circle at calc(100% - var(--stub)) 0,var(--lubang)) 0 0/100% 51% no-repeat border-box,
     radial-gradient(circle at calc(100% - var(--stub)) 100%,var(--lubang)) 0 100%/100% 51% no-repeat border-box;
   mask:radial-gradient(circle at calc(100% - var(--stub)) 0,var(--lubang)) 0 0/100% 51% no-repeat border-box,
@@ -1220,17 +1220,43 @@ footer{padding:8px 24px calc(32px + max(env(safe-area-inset-bottom,0px),var(--bo
 #cover.opening .cov-photo-frame>img.cluster,#cover.opening .cov-photo-frame>img.sprig,
 #cover.opening .open-btn::after{animation:none}
 /* Mode gelap paksa (Samsung Internet, WebView Android) membalik warna CSS
-   tetapi tidak membalik gambar, sehingga teks di atas gambar tenggelam.
-   Skrip "kunci warna" memasang .kunci di Android saja: filter SVG menetapkan
-   warna akhir setelah browser membaliknya. Di mode biasa hasilnya sama. */
+   tetapi tidak membalik gambar. Agar semua HP menampilkan undangan yang
+   sama, skrip "kunci warna" (Android saja) mengunci tiap warna dengan
+   filter SVG, yang bekerja setelah browser membalik warna:
+   .lapis = salinan latar, garis, dan bayangan kartu di belakang isinya,
+   .berlapis = kartu aslinya, .kolom = pembungkus isian form.
+   Di mode biasa hasilnya sama dengan tanpa kunci. */
+.lapis,.lapis u,.lapis b{position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.lapis{z-index:-1}
+.berlapis{isolation:isolate;background:none!important;border-color:transparent!important;box-shadow:none!important}
+.berlapis.diam{position:relative}
+.ticket-paper.berlapis::before,.cal-card.berlapis::before{display:none}
+.gift-card.berlapis{overflow:visible}
+.event-card.berlapis{z-index:1}
 .kunci section:not(#countdown):not(#galeri)::before,.kunci section:not(#countdown):not(#galeri)::after{filter:var(--k-kabut)}
-.kunci .cov-loader,.kunci .cov-photo-frame,.kunci .cd-top{background:none}
-.kunci .cov-loader::before,.kunci .cov-photo-frame::after,.kunci .cd-top::before{content:"";position:absolute;inset:0;border-radius:inherit}
-.kunci .cov-loader::before{background:var(--mint2);filter:var(--k-mint)}
-.kunci .cov-loader>*{position:relative}
-.kunci .cov-photo-frame::after{background:#fdfaf2;filter:var(--k-krem)}
-.kunci .cd-top::before{background:linear-gradient(180deg,rgba(251,246,233,0) 0,rgba(251,246,233,.16) 7cqw,rgba(251,246,233,.38) 14cqw,rgba(251,246,233,.62) 21cqw,rgba(251,246,233,.82) 28cqw,rgba(251,246,233,.94) 34cqw,#fbf6e9 40cqw);filter:var(--k-krem)}
+.kunci .btn::after,.kunci .open-btn::after,.kunci .gal-nav::after,.kunci .lb-btn::after{filter:var(--k-gading)}
+.kunci .wedding-of::before,.kunci .wedding-of::after,.kunci .cov-photo-frame::before,.kunci .veil::before,.kunci .tl-polaroid::before,.kunci .hairline::before,.kunci .hairline::after{filter:var(--k-emas)}
+.kunci .event-card::before,.kunci .event-card::after{filter:var(--k-lumut)}
+.kunci .hl-shimmer{filter:var(--k-cahaya)}
+.kunci .ticket-stub::before{filter:var(--k-titik)}
+.kunci .break-dots button::before{box-shadow:none}
+.kunci .gal-hero,.kunci .gal-thumb{border-color:transparent;overflow:visible}
+.kunci .gal-thumb{box-shadow:none}
+.kunci .gal-hero::after,.kunci .gal-thumb::after{content:"";position:absolute;inset:-1px;border:1px solid rgba(179,155,94,.9);border-radius:2px;pointer-events:none;filter:var(--k-emas)}
+.kunci .gal-thumb::after{border-color:rgba(179,155,94,.4)}
+.kunci .gal-thumb.active::after{border-color:var(--gold)}
+.kunci .cal-grid>span{border-color:rgba(46,100,69,.27)}
 .kunci #countdown h2.title{text-shadow:none}
+.kunci .radio-grid .lapis.pilih{opacity:0;transition:opacity .3s ease}
+.kunci .radio-grid input:checked+span .lapis.pilih{opacity:1}
+.kolom{position:relative;isolation:isolate;border-radius:12px}
+.kolom>.lapis{border-radius:12px;transition:box-shadow .3s ease}
+.kolom:focus-within>.lapis{box-shadow:0 0 0 2px rgba(46,100,69,.55)}
+.kolom>input,.kolom>select,.kolom>textarea{background-color:transparent!important;border-color:transparent!important;box-shadow:none!important}
+.kolom>input::placeholder,.kolom>textarea::placeholder{color:rgba(33,87,58,.72)}
+/* warna isi-otomatis browser tidak boleh menutup tulisan yang dikunci */
+.kolom>input:-webkit-autofill{transition:background-color 99999s}
+.kunci ::selection{background:rgba(33,87,58,.25)}
 /* Gerak masuk per bagian (.fx, daftar elemen ada di skrip "gerak
    masuk"). Hanya isi kecil yang bergerak; panel besar tetap diam karena
    menggeser satu veil utuh membuat teks berbayang saat scroll cepat.
@@ -1626,7 +1652,7 @@ input[type="radio"]:focus-visible+span{outline:2px solid var(--ink-soft);outline
           <div id="countField"><label for="fCount">Jumlah tamu</label>
             <select id="fCount"><option>1 orang</option><option>2 orang</option><option>3 orang</option><option>4 orang</option></select></div>
           <div><label for="fWish">Ucapan &amp; doa <span class="opsional">(opsional)</span></label><textarea id="fWish" maxlength="300" placeholder="Tulis ucapan dan doa terbaik…"></textarea></div>
-          <button class="btn" type="submit">KIRIM KONFIRMASI</button>
+          <button class="btn" type="submit"><span>KIRIM KONFIRMASI</span></button>
         </form>
       </div>
       <div class="ticket-stub" aria-hidden="true">
@@ -1702,26 +1728,109 @@ input[type="radio"]:focus-visible+span{outline:2px solid var(--ink-soft);outline
 </div>
 <div class="toast" id="toast" role="status"></div>
 <script>
-/* Kunci warna: lihat catatan .kunci di CSS. */
+/* Kunci warna: lihat catatan .lapis di CSS. */
+var kunciWarna=function(){};
 if(/Android/i.test(navigator.userAgent)){(function(){
-  var svg=document.createElementNS("http://www.w3.org/2000/svg","svg"),ada={};
+  var KARTU=".cov-loader,.cov-photo-frame,.veil,#photoBreak,.break-tag,.cd-top,.cd-bottom,.cal-card,.cal-ring,.cal-grid,.cd-panel,.count .cell,.event-card,.event-divider-line,.tl-polaroid,.gift-card,.wishes-panel,.wish,.floats button,.modal .box,.lb-frame,.btn,.open-btn";
+  var svg=document.createElementNS("http://www.w3.org/2000/svg","svg"),ada={},akar=document.documentElement;
   svg.setAttribute("width",0);svg.setAttribute("height",0);svg.setAttribute("aria-hidden","true");svg.style.position="absolute";
-  function kunci(rgb){
-    var c=rgb.match(/[\d.]+/g).slice(0,3),id="k"+c.join("-");
+  document.body.appendChild(svg);
+  function rgba(s){var c=(s.match(/[\d.]+/g)||[0,0,0,0]).map(Number);return{w:c.slice(0,3).map(Math.round),a:c.length>3?c[3]:1};}
+  function kunci(w){
+    var id="k"+w.join("-");
     if(!ada[id]){ada[id]=1;
-      svg.insertAdjacentHTML("beforeend",'<filter id="'+id+'" x="-30%" y="-60%" width="160%" height="220%" color-interpolation-filters="sRGB"><feColorMatrix values="'+
-        c.map(function(v){return "0 0 0 0 "+(v/255).toFixed(4);}).join(" ")+' 0 0 0 1 0"/></filter>');}
+      svg.insertAdjacentHTML("beforeend",'<filter id="'+id+'" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB"><feColorMatrix values="'+
+        w.map(function(v){return "0 0 0 0 "+(v/255).toFixed(4);}).join(" ")+' 0 0 0 1 0"/></filter>');}
     return "url(#"+id+")";
   }
-  document.body.appendChild(svg);
-  var akar=document.documentElement;
-  akar.style.setProperty("--k-kabut",kunci("246,250,243"));
-  akar.style.setProperty("--k-mint",kunci("217,231,218"));
-  akar.style.setProperty("--k-krem",kunci("251,246,233"));
-  akar.classList.add("kunci");
-  document.querySelectorAll(".ld-text,.wedding-of>span,.names>span,.guest-block>p,.hero-panel .eyebrow,.hero-names>span,.hero-panel .hashtag,.hero-date,#countdown h2.title,#acara .eyebrow,#acara h2.title,.closing-text>:not(img),footer").forEach(function(el){
-    el.style.filter=kunci(getComputedStyle(el).color);
+  function pisah(s){ /* pecah pada koma terluar */
+    var o=[],d=0,t="";
+    for(var i=0;i<s.length;i++){var c=s[i];if(c==="(")d++;if(c===")")d--;if(c===","&&!d){o.push(t.trim());t="";}else t+=c;}
+    o.push(t.trim());return o;
+  }
+  function tambah(induk,w,gaya){
+    var b=document.createElement("b");for(var k in gaya)b.style[k]=gaya[k];
+    b.style.filter=kunci(w);induk.appendChild(b);
+  }
+  /* Gradien dipecah menjadi beberapa lapis satu warna; tembus pandangnya
+     memakai mask, yang tidak ikut dibalik. */
+  function gradien(induk,g){
+    var m=/^([a-z-]+-gradient)\((.*)\)$/.exec(g);if(!m)return;
+    var isi=pisah(m[2]),awal=/^rgb/.test(isi[0])?"":isi.shift()+", ";
+    var st=isi.map(function(s,i){var x=/^(rgba?\([^)]*\))\s*(.*)$/.exec(s),c=rgba(x[1]);c.p=x[2]||(i*100/(isi.length-1))+"%";return c;});
+    st.forEach(function(c,i){if(!c.a){var t=st[i+1]&&st[i+1].a?st[i+1]:st[i-1]&&(st[i-1].a||i>1)?st[i-1]:st[i+1];if(t)c.w=t.w;}});
+    var u=document.createElement("u");
+    if(st.some(function(c){return c.a<1;})){
+      var k=m[1]+"("+awal+st.map(function(c){return "rgba(0,0,0,"+c.a+") "+c.p;}).join(",")+")";
+      u.style.webkitMaskImage=k;u.style.maskImage=k;
+    }
+    tambah(u,st[0].w,{background:"rgb("+st[0].w+")"});
+    for(var i=1;i<st.length;i++)if(String(st[i].w)!==String(st[i-1].w))
+      tambah(u,st[i].w,{background:m[1]+"("+awal+"rgba("+st[i].w+",0) "+st[i-1].p+",rgb("+st[i].w+") "+st[i].p+")"});
+    induk.appendChild(u);
+  }
+  function lapis(c){
+    var i=document.createElement("i"),bw=parseFloat(c.borderTopWidth)||0;
+    i.className="lapis";i.setAttribute("aria-hidden","true");
+    i.style.inset=[c.borderTopWidth,c.borderRightWidth,c.borderBottomWidth,c.borderLeftWidth].map(function(v){return -parseFloat(v)+"px";}).join(" ");i.style.borderRadius=c.borderRadius;
+    if(c.boxShadow!=="none")pisah(c.boxShadow).reverse().forEach(function(s){
+      if(!/inset/.test(s))tambah(i,rgba(/rgba?\([^)]*\)/.exec(s)[0]).w,{boxShadow:s});});
+    var bg=rgba(c.backgroundColor);if(bg.a)tambah(i,bg.w,{background:c.backgroundColor});
+    if(c.backgroundImage!=="none")pisah(c.backgroundImage).reverse().forEach(function(g){gradien(i,g);});
+    if(c.boxShadow!=="none")pisah(c.boxShadow).forEach(function(s){
+      if(/inset/.test(s))tambah(i,rgba(/rgba?\([^)]*\)/.exec(s)[0]).w,{boxShadow:s,inset:bw+"px",borderRadius:"calc("+c.borderTopLeftRadius+" - "+bw+"px)"});});
+    if(bw)tambah(i,rgba(c.borderTopColor).w,{borderStyle:"solid",borderColor:c.borderTopColor,borderWidth:c.borderWidth});
+    return i;
+  }
+  function pasang(el,i){
+    if(getComputedStyle(el).position==="static")el.classList.add("diam");
+    el.classList.add("berlapis");
+    el.insertBefore(i,el.matches(".cal-grid")?null:el.firstChild); /* nth-child kalender tidak boleh bergeser */
+  }
+  function bungkus(el){ /* gambar QR dan isian form tidak bisa berisi lapis */
+    var c=getComputedStyle(el),i=lapis(c),d=document.createElement("div");
+    d.className="kolom";el.parentNode.insertBefore(d,el);
+    if(el.tagName==="IMG"){d.style.width=c.width;d.style.margin=c.marginTop+" auto "+c.marginBottom;el.style.margin="0";el.style.background="none";el.style.borderColor="transparent";}
+    i.style.inset="0";i.style.borderRadius=c.borderRadius;
+    d.appendChild(i);d.appendChild(el);
+  }
+  function teks(akar){
+    var w=document.createTreeWalker(akar,NodeFilter.SHOW_TEXT),n,o=[];
+    while(n=w.nextNode())if(n.data.trim())o.push(n);
+    o.forEach(function(n){
+      var el=n.parentElement;
+      if(!el||el.closest("script,style,select,textarea,svg,.toast,.terkunci"))return;
+      var c=getComputedStyle(el),x=rgba(c.color).w;
+      if(c.webkitBackgroundClip==="text"||x[0]*.3+x[1]*.59+x[2]*.11>190)return;
+      var t=el;
+      if([].some.call(el.childNodes,function(k){return k.nodeType===1&&k.tagName!=="BR"&&(k.classList.contains("lapis")||getComputedStyle(k).color!==c.color);})){
+        t=document.createElement("tulisan-kunci");el.insertBefore(t,n);t.appendChild(n);}
+      t.classList.add("terkunci");t.style.filter=kunci(x);
+    });
+  }
+  kunciWarna=function(akar){
+    akar.querySelectorAll(KARTU).forEach(function(el){pasang(el,lapis(getComputedStyle(el)));});
+    teks(akar);
+  };
+  /* pilihan kehadiran: satu lapis biasa, satu lapis terpilih */
+  document.querySelectorAll(".radio-grid input").forEach(function(r){
+    var s=r.nextElementSibling,semula=r.checked;s.style.transition="none";
+    r.checked=true;var ya=lapis(getComputedStyle(s));r.checked=false;var tidak=lapis(getComputedStyle(s));r.checked=semula;
+    ya.classList.add("pilih");pasang(s,ya);pasang(s,tidak);s.style.transition="";
   });
+  var pilih=document.querySelector(".radio-grid input");pilih.checked=true;
+  document.querySelectorAll("#rsvpForm>div>input,#rsvpForm select,#rsvpForm textarea,.event-qr img,.qr-img").forEach(function(el){
+    var x=rgba(getComputedStyle(el).color).w;bungkus(el);if(el.tagName!=="IMG")el.style.filter=kunci(x);
+  });
+  document.querySelectorAll(".floats svg").forEach(function(s){s.style.filter=kunci(rgba(getComputedStyle(s).color).w);});
+  /* kertas tiket dan lembar belakang kalender digambar oleh ::before */
+  var semu=[].map.call(document.querySelectorAll(".ticket-paper,.cal-card"),function(el){
+    var c=getComputedStyle(el,"::before"),i=lapis(c);i.style.inset="0";i.style.transform=c.transform;return [el,i];});
+  kunciWarna(document.body);
+  semu.forEach(function(s){s[0].classList.add("berlapis");s[0].insertBefore(s[1],s[0].firstChild);});
+  [["kabut",[246,250,243]],["gading",[253,250,242]],["emas",[179,155,94]],["lumut",[95,122,102]],["cahaya",[255,252,235]],["titik",[195,210,189]]].forEach(function(v){
+    akar.style.setProperty("--k-"+v[0],kunci(v[1]));});
+  akar.classList.add("kunci");
 })();}
 var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var isMobile=window.matchMedia("(max-width: 899px)").matches;
@@ -2084,7 +2193,7 @@ function renderWishes(){
   if(!wishes.length){
     var note=document.createElement("p");note.className="wish-note";
     note.textContent=wishState==="memuat"?"Memuat ucapan…":wishState==="gagal"?"Ucapan belum bisa dimuat. Coba buka lagi sebentar lagi.":"Belum ada ucapan. Jadilah yang pertama.";
-    list.appendChild(note);return;
+    list.appendChild(note);kunciWarna(list);return;
   }
   wishes.forEach(function(w){
     w.likes=Math.max(0,Number(w.likes)||0);
@@ -2120,6 +2229,7 @@ function renderWishes(){
     d.appendChild(actions);
     list.appendChild(d);
   });
+  kunciWarna(list);
 }
 renderWishes();
 /* Ucapan baru dimuat saat tamu mendekati bagian RSVP. */
@@ -2142,8 +2252,8 @@ document.getElementById("rsvpForm").addEventListener("submit",function(e){
   e.preventDefault();
   var name=document.getElementById("fName").value.trim();if(!name)return;
   var btn=this.querySelector('button[type="submit"]');if(btn.disabled)return;
-  var wishEl=document.getElementById("fWish"),label=btn.textContent;
-  btn.disabled=true;btn.textContent="MENGIRIM…";
+  var wishEl=document.getElementById("fWish"),tulis=btn.querySelector("span"),label=tulis.textContent;
+  btn.disabled=true;tulis.textContent="MENGIRIM…";
   rsvpApi({name:name,device:deviceId,text:wishEl.value.trim(),
     att:document.querySelector('input[name="att"]:checked').value,
     count:parseInt(document.getElementById("fCount").value,10)
@@ -2153,7 +2263,7 @@ document.getElementById("rsvpForm").addEventListener("submit",function(e){
     toast("Terima kasih, konfirmasi sudah tersimpan");
   }).catch(function(){
     toast("Konfirmasi belum terkirim. Periksa koneksi lalu coba lagi.");
-  }).then(function(){btn.disabled=false;btn.textContent=label;});
+  }).then(function(){btn.disabled=false;tulis.textContent=label;});
 });
 /* background music: starts on BUKA UNDANGAN (inside the tap, so
    autoplay policies allow it), loops, floating button pauses/plays.
